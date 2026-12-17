@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <section class="intro">
+        <h1>Welcome to BIT Wiki</h1>
+        <p>A small wiki for sharing notes about Java, Spring Boot and web development.</p>
+    </section>
+
+    <h2>Recent Articles</h2>
+
+    <p th:if="${#lists.isEmpty(recentArticles)}" class="empty">No articles have been written yet.</p>
+
+    <!-- Loop over the most recent articles and show a short preview of each -->
+    <article class="card" th:each="article : ${recentArticles}">
+        <h3>
+            <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+        </h3>
+        <p class="meta">
+            Category:
+            <a th:href="@{/categories/{id}(id=${article.category.id})}"
+               th:text="${article.category.name}">Category</a>
+            &middot;
+            <span th:text="${article.formattedCreatedAt}">01 Jan 2026, 10:00</span>
+        </p>
+        <p th:text="${article.preview}">Preview of the article...</p>
+        <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+    </article>
+
+    <p class="more-link">
+        <a th:href="@{/articles}">View all articles &rarr;</a>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

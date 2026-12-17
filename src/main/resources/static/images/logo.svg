@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+    <!-- Simple open-book logo for BIT Wiki -->
+    <rect width="64" height="64" rx="12" fill="#ffffff"/>
+    <path d="M10 17 C17 14 25 14 32 19 C39 14 47 14 54 17 L54 47 C47 44 39 44 32 49 C25 44 17 44 10 47 Z" fill="#2f6db3"/>
+    <line x1="32" y1="19" x2="32" y2="49" stroke="#ffffff" stroke-width="2.5"/>
+    <line x1="16" y1="25" x2="26" y2="25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="16" y1="31" x2="26" y2="31" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="16" y1="37" x2="26" y2="37" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="38" y1="25" x2="48" y2="25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="38" y1="31" x2="48" y2="31" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="38" y1="37" x2="48" y2="37" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

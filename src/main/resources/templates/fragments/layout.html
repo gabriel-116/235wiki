@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<!-- Reusable page header (navigation pane) and footer fragments -->
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<!-- ===== Header + navigation pane, included on every page ===== -->
+<header class="site-header" th:fragment="header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/home}">
+            <img th:src="@{/images/logo.svg}" alt="BIT Wiki logo" class="logo">
+            <span>BIT Wiki</span>
+        </a>
+        <nav class="main-nav">
+            <a th:href="@{/home}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+            <a th:href="@{/admin}">Admin</a>
+            <!-- Logout link is only shown when an admin is logged in -->
+            <a th:if="${session.loggedInAdmin != null}" th:href="@{/logout}" class="logout-link">
+                Logout (<span th:text="${session.loggedInAdmin}">admin</span>)
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== Footer, included on every page ===== -->
+<footer class="site-footer" th:fragment="footer">
+    <p>BIT235 Object Oriented Programming &ndash; Assessment 2 Part B &ndash; Java Wiki Application</p>
+    <p>Web master: <strong>Yu Yilu (S1580508)</strong></p>
+</footer>
+
+</body>
+</html>

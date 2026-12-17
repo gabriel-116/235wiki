@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categories - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <h1>Categories</h1>
+
+    <p th:if="${#lists.isEmpty(categories)}" class="empty">No categories have been created yet.</p>
+
+    <!-- Each category links to the page that lists its articles -->
+    <div class="card" th:each="category : ${categories}">
+        <h3>
+            <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">Category name</a>
+        </h3>
+        <p class="meta">
+            <span th:text="${articleCounts[category.id] ?: 0}">0</span> article(s) in this category
+        </p>
+        <a class="read-more" th:href="@{/categories/{id}(id=${category.id})}">View articles &rarr;</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

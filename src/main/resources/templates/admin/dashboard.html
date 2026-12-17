@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Console - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="page-head">
+        <h1>Admin Console</h1>
+        <div>
+            <a class="btn" th:href="@{/admin/articles/new}">+ New Article</a>
+            <a class="btn btn-secondary" th:href="@{/admin/categories/new}">+ New Category</a>
+        </div>
+    </div>
+
+    <!-- Flash message shown after a successful create / update / delete / category creation -->
+    <p th:if="${message != null}" class="alert alert-success" th:text="${message}">Success message</p>
+
+    <section>
+        <h2>All Articles</h2>
+
+        <p th:if="${#lists.isEmpty(articles)}" class="empty">No articles yet. Click "New Article" to add the first one.</p>
+
+        <table class="data-table" th:if="${!#lists.isEmpty(articles)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="article : ${articles}">
+                <td th:text="${article.id}">1</td>
+                <td>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+                </td>
+                <td th:text="${article.category.name}">Category</td>
+                <td th:text="${article.formattedCreatedAt}">date</td>
+                <td class="actions">
+                    <a class="btn btn-small" th:href="@{/admin/articles/edit/{id}(id=${article.id})}">Edit</a>
+                    <a class="btn btn-small btn-danger" th:href="@{/admin/articles/delete/{id}(id=${article.id})}">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Categories</h2>
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Articles</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="category : ${categories}">
+                <td th:text="${category.id}">1</td>
+                <td>
+                    <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">Category</a>
+                </td>
+                <td th:text="${articleCounts[category.id] ?: 0}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

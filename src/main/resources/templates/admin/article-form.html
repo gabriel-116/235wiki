@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing} ? 'Edit Article - Admin' : 'New Article - Admin'">Article Form - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <h1 th:text="${editing} ? 'Edit Article' : 'Create a New Article'">Create a New Article</h1>
+
+    <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
+
+    <!--
+        One form is used for both creating and updating.
+        HTML validation: required, minlength, maxlength.
+        JavaScript validation: validateArticleForm() also asks the user to confirm before saving.
+    -->
+    <form class="form-card" th:action="@{/admin/articles/save}" method="post"
+          th:object="${articleForm}" id="articleForm" onsubmit="return validateArticleForm()">
+
+        <!-- Only present when editing an existing article -->
+        <input type="hidden" th:if="${articleForm.id != null}" name="id" th:value="${articleForm.id}">
+
+        <label for="title">Title</label>
+        <input type="text" id="title" th:field="*{title}"
+               required minlength="3" maxlength="100" placeholder="Enter a short article title">
+
+        <label for="categoryId">Category</label>
+        <select id="categoryId" th:field="*{categoryId}" required>
+            <option value="">-- Select a category --</option>
+            <option th:each="category : ${categories}"
+                    th:value="${category.id}"
+                    th:text="${category.name}">Category name</option>
+        </select>
+
+        <label for="content">Content</label>
+        <textarea id="content" th:field="*{content}" rows="12"
+                  required minlength="10" maxlength="5000"
+                  placeholder="Write the article content here"></textarea>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn" th:text="${editing} ? 'Save Changes' : 'Create Article'">Create Article</button>
+            <a class="btn btn-secondary" th:href="@{/admin}">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

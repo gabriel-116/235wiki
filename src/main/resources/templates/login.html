@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow">
+    <h1>Admin Login</h1>
+
+    <p th:if="${param.required != null}" class="alert alert-error">
+        Please log in to access the admin area.
+    </p>
+    <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
+
+    <!-- HTML validation: required fields. JavaScript validation: validateLoginForm() -->
+    <form th:action="@{/login}" method="post" id="loginForm" class="form-card" onsubmit="return validateLoginForm()">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" th:value="${username}"
+               required maxlength="50" autocomplete="username" placeholder="Enter username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               required autocomplete="current-password" placeholder="Enter password">
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p class="hint">
+        Test account for marking: username <code>1</code>, password <code>1</code>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${article.title} + ' - BIT Wiki'">Article - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <article class="card article-full">
+        <h1 th:text="${article.title}">Article title</h1>
+        <p class="meta">
+            Category:
+            <a th:href="@{/categories/{id}(id=${article.category.id})}"
+               th:text="${article.category.name}">Category</a>
+            &middot;
+            Created: <span th:text="${article.formattedCreatedAt}">date</span>
+            <span th:if="${article.updatedAt != null and article.updatedAt != article.createdAt}">
+                &middot; Updated: <span th:text="${article.formattedUpdatedAt}">date</span>
+            </span>
+        </p>
+
+        <!-- th:text escapes HTML characters, so user content is displayed safely -->
+        <div class="article-content" th:text="${article.content}">Article content</div>
+    </article>
+
+    <!-- Extra admin links only appear while an admin is logged in -->
+    <p class="admin-actions" th:if="${session.loggedInAdmin != null}">
+        <a class="btn btn-small" th:href="@{/admin/articles/edit/{id}(id=${article.id})}">Edit article</a>
+        <a class="btn btn-small btn-danger" th:href="@{/admin/articles/delete/{id}(id=${article.id})}">Delete article</a>
+    </p>
+
+    <p class="more-link">
+        <a th:href="@{/articles}">&larr; Back to all articles</a>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

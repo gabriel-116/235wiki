@@ -1,0 +1,344 @@
+/* Yu Yilu (S1580508) - BIT235 Assessment 2 Part B */
+/* Simple stylesheet for the BIT Wiki application */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background-color: #f2f4f7;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+a {
+    color: #1f5fa8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+    background-color: #1f3a5f;
+    color: #fff;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #e8eef7;
+    font-size: 15px;
+}
+
+.main-nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.logout-link {
+    color: #ffd98a !important;
+}
+
+/* ---------- Page layout ---------- */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.container.narrow {
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 14px;
+    color: #1f3a5f;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 28px 0 12px;
+    color: #1f3a5f;
+}
+
+h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.intro {
+    background-color: #fff;
+    border-left: 5px solid #1f5fa8;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.intro h1 {
+    margin-bottom: 4px;
+}
+
+.intro p {
+    margin: 0;
+    color: #555;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background-color: #fff;
+    border: 1px solid #d9dee5;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.card .meta {
+    margin: 4px 0 8px;
+}
+
+.card p {
+    margin: 6px 0;
+}
+
+.meta {
+    color: #666;
+    font-size: 14px;
+}
+
+.read-more {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.article-full .article-content {
+    margin-top: 16px;
+    white-space: pre-wrap; /* keeps paragraphs and line breaks from the textarea */
+}
+
+.more-link {
+    margin: 18px 0;
+}
+
+.empty {
+    color: #777;
+    font-style: italic;
+}
+
+.admin-actions {
+    margin: 14px 0;
+    display: flex;
+    gap: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    background-color: #1f5fa8;
+    color: #fff;
+    border: 1px solid #1f5fa8;
+    border-radius: 3px;
+    padding: 8px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #17497f;
+    text-decoration: none;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background-color: #b52b2b;
+    border-color: #b52b2b;
+}
+
+.btn-danger:hover {
+    background-color: #8f1f1f;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: #1f3a5f;
+    border-color: #aab4c2;
+}
+
+.btn-secondary:hover {
+    background-color: #eef2f7;
+}
+
+/* ---------- Forms ---------- */
+.form-card {
+    background-color: #fff;
+    border: 1px solid #d9dee5;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.form-card label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-card label:first-child {
+    margin-top: 0;
+}
+
+.form-card input[type="text"],
+.form-card input[type="password"],
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #b9c1cc;
+    border-radius: 3px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-buttons {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+}
+
+.hint {
+    margin-top: 14px;
+    color: #666;
+    font-size: 14px;
+}
+
+.hint code {
+    background-color: #e6ebf2;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 10px 14px;
+    border-radius: 3px;
+    margin: 0 0 14px;
+    border: 1px solid transparent;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    border-color: #f2b8b5;
+    color: #8a1c1c;
+}
+
+.alert-success {
+    background-color: #eaf7ee;
+    border-color: #a9d8b8;
+    color: #1c6b36;
+}
+
+.alert-warning {
+    background-color: #fff6e0;
+    border-color: #e8cc8a;
+    color: #7a5300;
+}
+
+/* ---------- Tables ---------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border: 1px solid #d9dee5;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #d9dee5;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: top;
+}
+
+.data-table th {
+    background-color: #e9eef5;
+    color: #1f3a5f;
+}
+
+.data-table .actions {
+    white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background-color: #fff;
+    border-top: 1px solid #d9dee5;
+    text-align: center;
+    padding: 14px 20px;
+    color: #666;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.site-footer p {
+    margin: 3px 0;
+}
