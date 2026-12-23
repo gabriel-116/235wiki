@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow">
+    <h1>Register a New Admin</h1>
+
+    <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
+
+    <!-- HTML validation: required, minlength, maxlength. JavaScript validation: validateRegisterForm() -->
+    <form th:action="@{/register}" method="post" id="registerForm" class="form-card" onsubmit="return validateRegisterForm()">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" th:value="${username}"
+               required minlength="3" maxlength="50" autocomplete="username"
+               placeholder="Choose a username (3-50 characters)">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               required minlength="4" maxlength="50" autocomplete="new-password"
+               placeholder="Choose a password (at least 4 characters)">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword"
+               required minlength="4" maxlength="50" autocomplete="new-password"
+               placeholder="Type the password again">
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p class="hint">
+        Already have an account? <a th:href="@{/login}">Go to Login</a>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

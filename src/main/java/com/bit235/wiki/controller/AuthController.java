@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Optional;
 
 /**
- * Handles admin login and logout.
+ * Handles admin registration, login and logout.
  * A successful login stores the admin username in the HTTP session so it is
  * remembered across later requests.
  */
@@ -55,6 +55,55 @@ public class AuthController {
         // navigation bar both read this value.
         session.setAttribute(SessionKeys.LOGGED_IN_ADMIN, admin.get().getUsername());
         return "redirect:/admin";
+    }
+
+    // GET /register - show the registration form for a new admin account
+    @GetMapping("/register")
+    public String showRegisterPage(HttpSession session) {
+        // Already logged in? No need to register another account right now
+        if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) != null) {
+            return "redirect:/admin";
+        }
+        return "register";
+    }
+
+    // POST /register - create a new admin account with a hashed password
+    @PostMapping("/register")
+    public String register(@RequestParam String username,
+                           @RequestParam String password,
+                           @RequestParam String confirmPassword,
+                           HttpSession session,
+                           Model model) {
+        if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) != null) {
+            return "redirect:/admin";
+        }
+
+        String cleanUsername = username == null ? "" : username.trim();
+        String error = null;
+
+        // Server-side validation (the browser also checks with HTML and JavaScript)
+        if (cleanUsername.length() < 3 || cleanUsername.length() > 50) {
+            error = "Username must be between 3 and 50 characters long.";
+        } else if (password == null || password.length() < 4) {
+            error = "Password must be at least 4 characters long.";
+        } else if (!password.equals(confirmPassword)) {
+            error = "The two passwords do not match.";
+        }
+
+        if (error == null) {
+            try {
+                // AdminService hashes the password before it is stored
+                adminService.createAdmin(cleanUsername, password);
+                return "redirect:/login?registered=true";
+            } catch (IllegalArgumentException ex) {
+                error = "That username is already taken. Please choose another one.";
+            }
+        }
+
+        // Show the form again with the error. Keep the typed username, never the passwords.
+        model.addAttribute("error", error);
+        model.addAttribute("username", cleanUsername);
+        return "register";
     }
 
     // GET /logout - end the session and return to the public home page

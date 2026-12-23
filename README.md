@@ -4,8 +4,9 @@ BIT235 Object Oriented Programming - Assessment 2 Part B
 Student: Yu Yilu (S1580508)
 
 A small Spring Boot MVC wiki application using Thymeleaf.
-Visitors can read articles and browse categories; a logged-in admin can create,
-edit and delete articles and create categories.
+Visitors can read articles and browse categories; new admins can register an
+account from the Register page, and a logged-in admin can create, edit and
+delete articles and create categories.
 
 ## How to run
 
@@ -32,6 +33,11 @@ No database setup is needed. The repository layer uses in-memory collections
 | `admin`  | `admin123` | Normal demo account |
 
 Passwords are stored as SHA-256 hashes (with a fixed salt), never as plain text.
+
+New admins can also sign up on the Register page (`/register`, linked from the
+navigation bar and the login page). A username must be 3-50 characters and not
+already taken, the password at least 4 characters, and both password fields must
+match; the new password is hashed before it is saved.
 
 ## Run the tests
 

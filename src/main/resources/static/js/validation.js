@@ -21,6 +21,31 @@ function validateLoginForm() {
     return true;
 }
 
+// Registration form: check the trimmed username, password length and matching passwords
+function validateRegisterForm() {
+    var username = document.getElementById("username");
+    var password = document.getElementById("password");
+    var confirmPassword = document.getElementById("confirmPassword");
+
+    var cleanUsername = username.value.trim();
+    if (cleanUsername.length < 3) {
+        alert("Username must be at least 3 characters long.");
+        username.focus();
+        return false;
+    }
+    if (password.value.length < 4) {
+        alert("Password must be at least 4 characters long.");
+        password.focus();
+        return false;
+    }
+    if (password.value !== confirmPassword.value) {
+        alert("The two passwords do not match.");
+        confirmPassword.focus();
+        return false;
+    }
+    return true;
+}
+
 // Article form: extra checks with trimmed values and a save confirmation
 function validateArticleForm() {
     var title = document.getElementById("title");

@@ -16,6 +16,9 @@
     <p th:if="${param.required != null}" class="alert alert-error">
         Please log in to access the admin area.
     </p>
+    <p th:if="${param.registered != null}" class="alert alert-success">
+        Registration successful. Please log in with your new account.
+    </p>
     <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
 
     <!-- HTML validation: required fields. JavaScript validation: validateLoginForm() -->
@@ -32,6 +35,7 @@
     </form>
 
     <p class="hint">
+        New admin user? <a th:href="@{/register}">Register here</a><br>
         Test account for marking: username <code>1</code>, password <code>1</code>
     </p>
 </main>

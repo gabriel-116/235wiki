@@ -19,6 +19,8 @@
             <a th:href="@{/articles}">Articles</a>
             <a th:href="@{/categories}">Categories</a>
             <a th:href="@{/admin}">Admin</a>
+            <!-- Register link is only shown to visitors who are not logged in -->
+            <a th:if="${session.loggedInAdmin == null}" th:href="@{/register}">Register</a>
             <!-- Logout link is only shown when an admin is logged in -->
             <a th:if="${session.loggedInAdmin != null}" th:href="@{/logout}" class="logout-link">
                 Logout (<span th:text="${session.loggedInAdmin}">admin</span>)
