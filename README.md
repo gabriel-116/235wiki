@@ -4,9 +4,9 @@ BIT235 Object Oriented Programming - Assessment 2 Part B
 Student: Yu Yilu (S1580508)
 
 A small Spring Boot MVC wiki application using Thymeleaf.
-Visitors can read articles and browse categories; new admins can register an
-account from the Register page, and a logged-in admin can create, edit and
-delete articles and create categories.
+Visitors and registered readers can read articles and browse categories; only
+administrator (developer) accounts can create, edit and delete articles and
+create categories in the Admin Console.
 
 ## How to run
 
@@ -25,19 +25,24 @@ Then open <http://localhost:8080>.
 No database setup is needed. The repository layer uses in-memory collections
 (HashMap) and the sample data is loaded at startup by `DataInitializer`.
 
-## Admin accounts
+## Accounts and roles
 
-| Username | Password | Note |
-|----------|----------|------|
-| `1`      | `1`      | Test account required by the assignment brief |
-| `admin`  | `admin123` | Normal demo account |
+| Username | Password | Role | Note |
+|----------|----------|------|------|
+| `1`      | `1`      | ADMIN | Test account required by the assignment brief (administrator) |
+| `admin`  | `admin123` | ADMIN | Normal administrator (developer) demo account |
 
 Passwords are stored as SHA-256 hashes (with a fixed salt), never as plain text.
 
-New admins can also sign up on the Register page (`/register`, linked from the
-navigation bar and the login page). A username must be 3-50 characters and not
-already taken, the password at least 4 characters, and both password fields must
-match; the new password is hashed before it is saved.
+New **reader** accounts can sign up on the Register page (`/register`, linked
+from the navigation bar and the login page). A username must be 3-50 characters
+and not already taken, the password at least 4 characters, and both password
+fields must match; the new password is hashed before it is saved.
+
+Roles are stored on the account (`Admin.role`) and in the session on login:
+`AdminAuthInterceptor` only lets `ADMIN` accounts into `/admin/**`. Guests are
+redirected to the login page, and logged-in reader accounts are redirected to
+`/access-denied`, so readers cannot create, edit or delete any content.
 
 ## Run the tests
 

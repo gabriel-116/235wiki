@@ -10,13 +10,21 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Optional;
 
 /**
- * Handles admin registration, login and logout.
- * A successful login stores the admin username in the HTTP session so it is
- * remembered across later requests.
+ * Handles reader registration, login and logout.
+ *
+ * There are two kinds of accounts:
+ *   - reader accounts created on the Register page: they can log in and read
+ *     articles and categories, but they cannot open the Admin Console;
+ *   - administrator (developer) accounts that already exist (for example the
+ *     required test account 1 / 1): they can also create, edit and delete content.
+ *
+ * A successful login stores the username and the role in the HTTP session so
+ * they are remembered across later requests.
  */
 @Controller
 public class AuthController {
@@ -32,7 +40,7 @@ public class AuthController {
     public String showLoginPage(HttpSession session) {
         // Already logged in? No need to show the form again
         if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) != null) {
-            return "redirect:/admin";
+            return isAdmin(session) ? "redirect:/admin" : "redirect:/home";
         }
         return "login";
     }
@@ -42,32 +50,47 @@ public class AuthController {
     public String login(@RequestParam String username,
                         @RequestParam String password,
                         HttpSession session,
-                        Model model) {
-        Optional<Admin> admin = adminService.authenticate(username, password);
-        if (admin.isEmpty()) {
+                        Model model,
+                        RedirectAttributes redirectAttributes) {
+        Optional<Admin> account = adminService.authenticate(username, password);
+        if (account.isEmpty()) {
             // Keep the typed username, but never send the password back to the page
             model.addAttribute("error", "Invalid username or password. Please try again.");
             model.addAttribute("username", username);
             return "login";
         }
 
-        // Store the logged-in admin in the session. The interceptor and the
-        // navigation bar both read this value.
-        session.setAttribute(SessionKeys.LOGGED_IN_ADMIN, admin.get().getUsername());
-        return "redirect:/admin";
+        Admin loggedIn = account.get();
+
+        // Store the logged-in user and the role in the session. The interceptor
+        // and the navigation bar both read these values.
+        session.setAttribute(SessionKeys.LOGGED_IN_ADMIN, loggedIn.getUsername());
+        session.setAttribute(SessionKeys.LOGGED_IN_ROLE, loggedIn.getRole());
+
+        if (loggedIn.isAdmin()) {
+            // Administrators (developers) go straight to the Admin Console
+            return "redirect:/admin";
+        }
+
+        // Readers stay on the public pages; the Admin Console is not available to them
+        redirectAttributes.addFlashAttribute("welcome",
+                "Welcome, " + loggedIn.getUsername()
+                        + "! You are logged in as a reader. You can read all articles and categories, "
+                        + "but only administrator accounts can create, edit or delete content.");
+        return "redirect:/home";
     }
 
-    // GET /register - show the registration form for a new admin account
+    // GET /register - show the registration form for a new reader account
     @GetMapping("/register")
     public String showRegisterPage(HttpSession session) {
         // Already logged in? No need to register another account right now
         if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) != null) {
-            return "redirect:/admin";
+            return isAdmin(session) ? "redirect:/admin" : "redirect:/home";
         }
         return "register";
     }
 
-    // POST /register - create a new admin account with a hashed password
+    // POST /register - create a new reader account with a hashed password
     @PostMapping("/register")
     public String register(@RequestParam String username,
                            @RequestParam String password,
@@ -75,7 +98,7 @@ public class AuthController {
                            HttpSession session,
                            Model model) {
         if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) != null) {
-            return "redirect:/admin";
+            return isAdmin(session) ? "redirect:/admin" : "redirect:/home";
         }
 
         String cleanUsername = username == null ? "" : username.trim();
@@ -92,8 +115,9 @@ public class AuthController {
 
         if (error == null) {
             try {
-                // AdminService hashes the password before it is stored
-                adminService.createAdmin(cleanUsername, password);
+                // AdminService hashes the password before it is stored.
+                // Self-registration always creates a READER account, never an administrator.
+                adminService.registerReader(cleanUsername, password);
                 return "redirect:/login?registered=true";
             } catch (IllegalArgumentException ex) {
                 error = "That username is already taken. Please choose another one.";
@@ -106,10 +130,24 @@ public class AuthController {
         return "register";
     }
 
+    // GET /access-denied - shown when a logged-in reader tries to open the Admin Console
+    @GetMapping("/access-denied")
+    public String accessDenied(HttpSession session) {
+        if (session.getAttribute(SessionKeys.LOGGED_IN_ADMIN) == null) {
+            return "redirect:/login?required=true";
+        }
+        return "access-denied";
+    }
+
     // GET /logout - end the session and return to the public home page
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
         return "redirect:/home";
+    }
+
+    // Small helper: true when the current session belongs to an administrator (developer)
+    private boolean isAdmin(HttpSession session) {
+        return Admin.ROLE_ADMIN.equals(session.getAttribute(SessionKeys.LOGGED_IN_ROLE));
     }
 }

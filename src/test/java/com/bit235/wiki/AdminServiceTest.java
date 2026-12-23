@@ -66,4 +66,16 @@ class AdminServiceTest {
     void duplicateUsernameIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> adminService.createAdmin("1", "another"));
     }
+
+    @Test
+    void accountsCarryTheirRole() {
+        Admin developer = adminService.createAdmin("developer", "secret123");
+        Admin reader = adminService.registerReader("reader1", "secret123");
+
+        assertTrue(developer.isAdmin());
+        assertEquals(Admin.ROLE_ADMIN, developer.getRole());
+        assertFalse(reader.isAdmin(), "a registered reader must not be an administrator");
+        assertEquals(Admin.ROLE_READER, reader.getRole());
+        assertTrue(adminService.authenticate("reader1", "secret123").isPresent());
+    }
 }

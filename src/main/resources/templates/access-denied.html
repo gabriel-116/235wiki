@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Yu Yilu (S1580508) - BIT235 Assessment 2 Part B -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Access Denied - BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow">
+    <h1>Admin area is restricted</h1>
+
+    <p class="alert alert-warning">
+        Sorry, <strong th:text="${session.loggedInAdmin}">reader</strong> &ndash;
+        your account is a <strong>reader</strong> account.
+    </p>
+
+    <p>
+        Reader accounts can read all articles and categories, but the Admin Console
+        (creating, editing and deleting content) is only for administrator accounts.
+    </p>
+
+    <p class="more-link">
+        <a th:href="@{/home}">&larr; Back to the home page</a>
+        &nbsp;&middot;&nbsp;
+        <a th:href="@{/logout}">Logout and sign in with another account</a>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

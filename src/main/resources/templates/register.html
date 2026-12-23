@@ -11,7 +11,13 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main class="container narrow">
-    <h1>Register a New Admin</h1>
+    <h1>Register a New Reader Account</h1>
+
+    <p class="hint">
+        Reader accounts can log in and read all articles and categories.
+        The Admin Console, where content is created, edited or deleted, is only
+        available to administrator accounts.
+    </p>
 
     <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
 

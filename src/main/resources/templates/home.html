@@ -16,6 +16,9 @@
         <p>A small wiki for sharing notes about Java, Spring Boot and web development.</p>
     </section>
 
+    <!-- Shown after a reader logs in, to explain what a reader account can do -->
+    <p th:if="${welcome != null}" class="alert alert-success" th:text="${welcome}">Welcome message</p>
+
     <h2>Recent Articles</h2>
 
     <p th:if="${#lists.isEmpty(recentArticles)}" class="empty">No articles have been written yet.</p>

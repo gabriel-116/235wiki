@@ -81,6 +81,17 @@ a:hover {
     color: #ffd98a !important;
 }
 
+/* Small badge in the navigation bar showing the role of the logged-in account */
+.role-badge {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
 /* ---------- Page layout ---------- */
 .container {
     width: 100%;

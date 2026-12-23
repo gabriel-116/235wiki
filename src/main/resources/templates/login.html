@@ -4,20 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Login - BIT Wiki</title>
+    <title>Login - BIT Wiki</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main class="container narrow">
-    <h1>Admin Login</h1>
+    <h1>Login</h1>
 
     <p th:if="${param.required != null}" class="alert alert-error">
         Please log in to access the admin area.
     </p>
     <p th:if="${param.registered != null}" class="alert alert-success">
-        Registration successful. Please log in with your new account.
+        Registration successful. Please log in with your new reader account.
     </p>
     <p th:if="${error != null}" class="alert alert-error" th:text="${error}">Error message</p>
 
@@ -35,8 +35,8 @@
     </form>
 
     <p class="hint">
-        New admin user? <a th:href="@{/register}">Register here</a><br>
-        Test account for marking: username <code>1</code>, password <code>1</code>
+        New reader? <a th:href="@{/register}">Register here</a><br>
+        Test account for marking: username <code>1</code>, password <code>1</code> (administrator)
     </p>
 </main>
 

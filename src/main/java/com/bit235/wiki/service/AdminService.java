@@ -10,8 +10,10 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Business logic for admin accounts: checking a login and creating accounts
+ * Business logic for user accounts: checking a login and creating accounts
  * with hashed passwords.
+ * AdminService handles both administrator (developer) accounts and reader accounts;
+ * the role stored on the Admin object decides what the account is allowed to do.
  */
 @Service
 public class AdminService {
@@ -24,7 +26,7 @@ public class AdminService {
     }
 
     /**
-     * Checks the submitted username and password against the stored admin records.
+     * Checks the submitted username and password against the stored account records.
      *
      * @return the matching Admin if the username exists AND the hashed password matches,
      *         otherwise an empty Optional (the caller does not know which part was wrong)
@@ -38,9 +40,26 @@ public class AdminService {
     }
 
     /**
-     * Creates a new admin account. Only the hash of the password is saved.
+     * Creates a new administrator (developer) account that can manage content.
+     * Only the hash of the password is saved.
      */
     public Admin createAdmin(String username, String plainPassword) {
+        return createAccount(username, plainPassword, Admin.ROLE_ADMIN);
+    }
+
+    /**
+     * Creates a new reader account (used by the Register page).
+     * Reader accounts can log in and read articles, but they cannot use the Admin Console.
+     * Only the hash of the password is saved.
+     */
+    public Admin registerReader(String username, String plainPassword) {
+        return createAccount(username, plainPassword, Admin.ROLE_READER);
+    }
+
+    /**
+     * Shared validation and saving for both kinds of accounts.
+     */
+    private Admin createAccount(String username, String plainPassword, String role) {
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Username cannot be empty.");
         }
@@ -51,7 +70,7 @@ public class AdminService {
         if (adminRepository.findByUsername(cleanUsername).isPresent()) {
             throw new IllegalArgumentException("Username already exists.");
         }
-        Admin admin = new Admin(null, cleanUsername, PasswordHasher.hash(plainPassword));
+        Admin admin = new Admin(null, cleanUsername, PasswordHasher.hash(plainPassword), role);
         return adminRepository.save(admin);
     }
 
